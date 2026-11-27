@@ -1,47 +1,118 @@
+/* Colours used across the page, kept in one place so they're easy to change. */
+:root {
+  --bg: #fdf8f3;
+  --card: #ffffff;
+  --text: #2b2a33;
+  --muted: #77757f;
+  --border: #ece6df;
+  --accent: #6c5ce7;
+  --accent-dark: #5a4bd1;
+  --accent-soft: #efecff;
+  --warn: #d97706;
+  --error-bg: #fdecec;
+  --error: #b42318;
+  --success-bg: #e9f8ef;
+  --success: #1a7f45;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f6f7f9;
-  color: #1f2328;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
 }
 
-.container { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
-h1 { margin-bottom: 4px; }
-.subtitle { margin-top: 0; color: #57606a; }
+.container { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; }
 
+/* Top heading area */
+.hero { text-align: center; margin-bottom: 28px; }
+.hero-emoji { font-size: 44px; }
+.hero h1 { margin: 4px 0; font-size: 2.2rem; letter-spacing: -0.02em; }
+.subtitle { margin: 0; color: var(--muted); }
+
+/* White rounded boxes */
 .card {
-  background: #fff;
-  border: 1px solid #d8dee4;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(43, 42, 51, 0.05);
 }
 
-form label { display: block; font-weight: 600; margin: 8px 0 4px; }
-form input, form textarea {
+/* The form */
+.form { margin-bottom: 36px; }
+.field { margin-bottom: 16px; }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.label-row label { font-weight: 600; }
+
+.counter { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.counter.near-limit { color: var(--warn); font-weight: 600; }
+
+input, textarea {
   width: 100%;
-  padding: 8px;
+  padding: 10px 12px;
   font: inherit;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
+  color: inherit;
+  background: #fffdfb;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 button {
-  margin-top: 12px;
-  padding: 8px 16px;
+  width: 100%;
+  padding: 12px;
   font: inherit;
+  font-weight: 600;
   color: #fff;
-  background: #2563eb;
+  background: var(--accent);
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
 }
-button:disabled { opacity: 0.6; cursor: default; }
+button:hover:not(:disabled) { background: var(--accent-dark); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { background: #c9c4ea; cursor: not-allowed; }
 
-.error { color: #b42318; }
+.notice { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 0.95rem; }
+.error { background: var(--error-bg); color: var(--error); }
+.success { background: var(--success-bg); color: var(--success); }
 
-.messages { list-style: none; padding: 0; }
-.messages p { margin: 8px 0 0; white-space: pre-wrap; }
-.date { color: #57606a; font-size: 0.85em; margin-left: 8px; }
+/* The list of messages */
+h2 { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; }
+.count {
+  font-size: 0.8rem;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.empty { color: var(--muted); text-align: center; padding: 24px 0; }
+
+.messages { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.message { display: flex; gap: 14px; padding: 16px 18px; }
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+.message-body { min-width: 0; flex: 1; }
+.message-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.message-head time { color: var(--muted); font-size: 0.8rem; }
+.message-body p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
