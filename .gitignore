@@ -1,0 +1,18 @@
+# Installed packages (recreated by "npm install")
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Secret settings: NEVER upload these to GitHub
+.env.local
+.env*.local
+.env
+
+# Vercel
+.vercel
+
+# Misc
+.DS_Store
+*.log
